@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Online Diff Checker: Compare Text, Excel, PDF &amp; Word | RP Tech</title>
+<meta name="description" content="Free online diff checker by RP Tech & Marketing. Compare text, code, JSON, CSV, Excel, PDF and Word files in your browser. No sign-up and no file upload.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="RP Tech &amp; Marketing">
+<meta name="theme-color" content="#0A0F1E">
+<link rel="canonical" href="https://rp-tech.rptechmarketing1507.workers.dev/diff-checker">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="RP Tech &amp; Marketing">
+<meta property="og:title" content="Free Online Diff Checker | RP Tech &amp; Marketing">
+<meta property="og:description" content="Compare text, code, JSON, CSV, Excel, PDF and Word files privately in your browser.">
+<meta property="og:url" content="https://rp-tech.rptechmarketing1507.workers.dev/diff-checker">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Online Diff Checker | RP Tech &amp; Marketing">
+<meta name="twitter:description" content="Compare text, code, JSON, CSV, Excel, PDF and Word files privately in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23E8A93B'/%3E%3Ctext x='20' y='26' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='%23080C17'%3ERP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://rp-tech.rptechmarketing1507.workers.dev/#org","name":"RP Tech & Marketing","url":"https://rp-tech.rptechmarketing1507.workers.dev/","email":"rptechmarketing1507@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Noida","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/company/143457026"]},
+{"@type":"WebApplication","name":"RP Tech Diff Checker","url":"https://rp-tech.rptechmarketing1507.workers.dev/diff-checker","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","publisher":{"@id":"https://rp-tech.rptechmarketing1507.workers.dev/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"featureList":["Text and code comparison","JSON comparison","CSV comparison","Excel worksheet comparison","PDF text comparison","Word DOCX comparison"]},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rp-tech.rptechmarketing1507.workers.dev/"},{"@type":"ListItem","position":2,"name":"Diff Checker","item":"https://rp-tech.rptechmarketing1507.workers.dev/diff-checker"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is this diff checker free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free to use and needs no account."}},
+{"@type":"Question","name":"Are my files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Your files and text are read and compared inside your browser. Only the code libraries and fonts are downloaded from public CDNs."}},
+{"@type":"Question","name":"Which file formats can I compare?","acceptedAnswer":{"@type":"Answer","text":"Text and source code files, JSON, CSV, Excel XLSX and XLS, PDF, and Word DOCX. Old .doc files are not supported."}},
+{"@type":"Question","name":"Does PDF comparison detect visual changes?","acceptedAnswer":{"@type":"Answer","text":"No. It compares the extracted text. Changes to images, fonts or layout are not detected, and scanned PDFs without a text layer cannot be compared."}},
+{"@type":"Question","name":"How do I compare two Excel files?","acceptedAnswer":{"@type":"Answer","text":"Add both workbooks, click Compare, then choose the worksheet from each file. Changed cells are listed with their cell addresses."}}
+]}
+]}
+</script>
+<style>
+:root{--bg:#0A0F1E;--bg2:#080C17;--card:#111A2E;--card2:#1A2740;--gold:#E8A93B;--gold2:#F5C361;--cyan:#35D6C4;--hi:#EDF1F7;--mid:#B7BFD0;--low:#8C96AD;--line:rgba(255,255,255,.1);--accent:#F5C361;--add:#0f3b33;--addt:#a7f3d0;--del:#47202b;--delt:#fecdd3;--mod:#3d3115;--modt:#fde68a;--fd:'Space Grotesk',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,Consolas,monospace}
+:root[data-theme=light]{--bg:#F7F8FB;--bg2:#EEF1F7;--card:#fff;--card2:#F1F3F9;--hi:#0A0F1E;--mid:#3F4A62;--low:#626D85;--line:rgba(10,15,30,.13);--accent:#8a5a0a;--add:#dcfce7;--addt:#14532d;--del:#fee2e2;--delt:#7f1d1d;--mod:#fef3c7;--modt:#713f12}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--mid);font:400 16px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--fd);color:var(--hi);margin:0 0 .6em;line-height:1.15;letter-spacing:-.015em}
+h2{font-size:clamp(1.6rem,3.5vw,2.3rem)}h3{font-size:1.08rem}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.hidden{display:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--gold);color:#080C17;padding:8px 14px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg2) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font:600 15px var(--fd);color:var(--hi);white-space:nowrap}.logo:hover{text-decoration:none}
+.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:linear-gradient(145deg,var(--gold),#b9781f);color:#080C17;font-weight:700}
+.logo small{font-size:inherit;color:var(--low);font-weight:500}
+.links{display:flex;align-items:center;gap:26px}.links a{color:var(--mid);font-size:14px;font-weight:500}.links a:hover{color:var(--accent);text-decoration:none}
+.links a.cta{background:var(--gold);color:#080C17;padding:8px 18px;border-radius:99px;font-weight:600}
+.navbtns{display:flex;gap:8px}
+.icon{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--hi);cursor:pointer;font-size:18px}
+#menuBtn{display:none}
+
+.hero{padding:64px 0 108px;background:radial-gradient(ellipse 800px 500px at 10% -10%,rgba(232,169,59,.16),transparent 60%),radial-gradient(ellipse 700px 500px at 100% 0,rgba(53,214,196,.13),transparent 60%),var(--bg);text-align:center}
+.crumb{font-size:13px;color:var(--low);margin-bottom:18px}
+.eyebrow{display:inline-block;font:500 12px var(--fm);letter-spacing:.08em;color:var(--cyan);border:1px solid rgba(53,214,196,.3);background:rgba(53,214,196,.08);border-radius:99px;padding:6px 14px;margin-bottom:22px}
+:root[data-theme=light] .eyebrow{color:#0d6f65}
+.hero h1{font-size:clamp(2.1rem,5.6vw,3.9rem);max-width:900px;margin:0 auto 18px}
+.grad{background:linear-gradient(100deg,var(--gold2),var(--gold) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=light] .grad{background-image:linear-gradient(100deg,#8a5a0a,#0d6f65)}
+.hero p{max-width:640px;margin:0 auto 22px;font-size:1.07rem}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:5px 13px;background:var(--card)}
+
+.tool{margin-top:-64px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.28);position:relative}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.between{justify-content:space-between}
+.seg{display:inline-flex;background:var(--card2);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--mid);font:600 14px var(--fb);padding:9px 16px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#080C17}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:600 14px var(--fb);border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--hi);padding:10px 15px;cursor:pointer;transition:.18s;min-height:42px}
+.btn:hover:not(:disabled){border-color:var(--gold);text-decoration:none}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#080C17}.btn.gold:hover:not(:disabled){background:var(--gold2)}
+.btn.big{padding:13px 34px;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.grid2>*{min-width:0}
+.label{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 14px var(--fd);color:var(--hi);margin-bottom:8px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:190px;width:100%;padding:20px;text-align:center;border:2px dashed var(--line);border-radius:14px;background:var(--bg);color:var(--mid);cursor:pointer;font:inherit;transition:.18s;overflow-wrap:anywhere}
+.drop:hover,.drop.drag{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 7%,var(--bg))}
+.drop strong{color:var(--hi)}.drop .up{font-size:30px;color:var(--accent);line-height:1}
+.drop.filled{border-style:solid;border-color:var(--cyan)}
+textarea,input[type=search],select{width:100%;background:var(--bg);color:var(--hi);border:1px solid var(--line);border-radius:12px;font:13px/1.6 var(--fm);padding:12px}
+textarea{min-height:230px;resize:vertical}
+input[type=search],select{font:14px var(--fb);padding:9px 12px;min-height:42px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}.opts label{display:flex;align-items:center;gap:7px;cursor:pointer}.opts input{width:17px;height:17px;accent-color:var(--gold)}
+.actions{margin-top:18px}
+#status{margin-top:14px;padding:10px 14px;border-radius:10px;font-size:14px;border:1px solid var(--line);background:var(--card2);color:var(--hi)}
+#status:empty{display:none}
+#status.err{background:var(--del);color:var(--delt)}#status.ok{background:var(--add);color:var(--addt)}#status.warn{background:var(--mod);color:var(--modt)}
+
+#results{margin-top:30px;border-top:1px solid var(--line);padding-top:24px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
+.stat{background:var(--card2);border-radius:12px;padding:12px 14px;font-size:12px;color:var(--low)}
+.stat b{display:block;font:700 1.55rem var(--fd);color:var(--hi)}
+.bar{margin-bottom:12px}
+.bar input[type=search]{width:220px}
+.diff{border:1px solid var(--line);border-radius:12px;max-height:640px;overflow:auto;background:var(--bg);font:13px/1.65 var(--fm);position:relative}
+.dr{display:grid;grid-template-columns:50px minmax(0,1fr) 50px minmax(0,1fr)}
+.dr>div,.ur>div{padding:3px 9px;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.dr.head{position:sticky;top:0;z-index:2;background:var(--card2);color:var(--hi);font-weight:600}
+.ur{display:grid;grid-template-columns:46px 46px 22px minmax(0,1fr)}
+.n{color:var(--low);text-align:right;user-select:none;background:var(--card)}
+.a{background:var(--add);color:var(--addt)}.d{background:var(--del);color:var(--delt)}.m{background:var(--mod);color:var(--modt)}
+mark{color:inherit;border-radius:3px}mark.x{background:rgba(239,68,68,.35)}mark.y{background:rgba(34,197,94,.35)}
+.current>div{box-shadow:inset 0 2px var(--gold),inset 0 -2px var(--gold)}
+.empty{padding:28px;text-align:center}
+.note{font-size:13px;color:var(--low);margin:12px 0 0}
+
+section.sec{padding:76px 0}.alt{background:var(--bg2)}
+.kicker{display:block;font:500 12px var(--fm);letter-spacing:.1em;color:var(--accent);margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}.card p{margin:0;font-size:14.5px}
+.num{font:700 1.8rem var(--fd);color:var(--accent)}
+.prose{max-width:800px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px;max-width:800px}
+summary{cursor:pointer;font:600 1rem var(--fd);color:var(--hi)}details p{margin:10px 0 0}
+.promo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(120deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:20px;padding:36px}
+.promo h2{margin-bottom:8px}.promo p{margin:0;max-width:640px}
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:38px 0;font-size:14px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}.foot a{display:block;margin-bottom:6px;color:var(--mid)}.foot strong{display:block;color:var(--hi);margin-bottom:10px;font-family:var(--fd)}
+
+@media(max-width:991px){
+ .stats{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}
+ #menuBtn{display:inline-block}
+ .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 16px 16px}
+ .links.open{display:flex}.links a{padding:11px 4px}.links a.cta{text-align:center;margin-top:6px}
+}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 24px)}
+ .grid2,.cards,.foot{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
+ .tool{padding:14px;border-radius:16px}.promo{padding:22px}
+ .seg{display:flex;width:100%}.seg button{flex:1;padding:9px 6px}
+ .btn.big{flex:1}.bar input[type=search]{width:100%}
+ .drop{min-height:150px}textarea{min-height:170px;font-size:16px}input[type=search],select{font-size:16px}
+ .dr{grid-template-columns:30px minmax(0,1fr) 30px minmax(0,1fr);font-size:11px}.dr>div{padding:3px 4px}
+ .ur{grid-template-columns:30px 30px 16px minmax(0,1fr);font-size:12px}.ur>div{padding:3px 4px}
+ section.sec{padding:52px 0}
+}
+@media(max-width:380px){.logo small{display:none}.navbtns .icon{width:36px;height:36px}}
+@media print{
+ .nav,.hero,section,footer,.noprint,#inputs{display:none!important}
+ body{background:#fff;color:#000}.tool{margin:0;border:0;box-shadow:none;background:#fff;padding:0}
+ .diff{max-height:none;overflow:visible}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<span id="top"></span>
+<a class="skip" href="#compare">Skip to the diff checker</a>
+<nav class="nav" aria-label="Main">
+ <div class="wrap">
+  <a class="logo" href="#top"><span class="mark">RP</span><span>RP TECH <small>&amp; MARKETING</small></span></a>
+  <div class="links" id="links">
+   <a href="#top">Home</a>
+   <a href="#how">How it works</a>
+   <a href="#faq">FAQ</a>
+   <a class="cta" href="#contact">Contact</a>
+  </div>
+  <div class="navbtns">
+   <button class="icon" id="themeBtn" type="button" aria-label="Switch light or dark theme">◐</button>
+   <button class="icon" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+  </div>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="crumb"><a href="#top">Home</a> / Diff Checker</div>
+  <span class="eyebrow">FREE TOOL BY RP TECH &amp; MARKETING</span>
+  <h1>Free Online Diff Checker to <span class="grad">Compare Two Files</span></h1>
+  <p>Find every change between two versions of text, code, JSON, CSV, Excel, PDF or Word files, right in your browser.</p>
+  <ul class="chips"><li>No sign-up</li><li>No file upload</li><li>Word-level highlights</li><li>Export reports</li></ul>
+ </div>
+</header>
+
+<main>
+<div class="wrap">
+ <div class="tool" id="compare">
+  <div id="inputs">
+   <div class="row between">
+    <div class="seg" role="group" aria-label="Input type">
+     <button type="button" id="tabFiles" aria-pressed="true">Compare files</button>
+     <button type="button" id="tabText" aria-pressed="false">Paste text</button>
+    </div>
+    <div class="row">
+     <button type="button" class="btn" id="sampleBtn">Try a sample</button>
+     <button type="button" class="btn" id="swapBtn">⇄ Swap</button>
+     <button type="button" class="btn" id="clearBtn">Clear</button>
+    </div>
+   </div>
+
+   <div class="grid2" id="filePane">
+    <div>
+     <div class="label">Original file (A) <button type="button" class="btn hidden" data-remove="A">Remove</button></div>
+     <button type="button" class="drop" id="dropA"></button>
+     <input type="file" id="fileA" class="hidden">
+    </div>
+    <div>
+     <div class="label">Modified file (B) <button type="button" class="btn hidden" data-remove="B">Remove</button></div>
+     <button type="button" class="drop" id="dropB"></button>
+     <input type="file" id="fileB" class="hidden">
+    </div>
+   </div>
+
+   <div class="grid2 hidden" id="textPane">
+    <div><label class="label" for="textA">Original text (A)</label><textarea id="textA" spellcheck="false" placeholder="Paste the original text here"></textarea></div>
+    <div><label class="label" for="textB">Modified text (B)</label><textarea id="textB" spellcheck="false" placeholder="Paste the changed text here"></textarea></div>
+   </div>
+
+   <div class="row between actions">
+    <div class="opts">
+     <label><input type="checkbox" id="igSpace"> Ignore whitespace</label>
+     <label><input type="checkbox" id="igCase"> Ignore case</label>
+     <label><input type="checkbox" id="igBlank"> Ignore blank lines</label>
+    </div>
+    <button type="button" class="btn gold big" id="compareBtn">Compare now</button>
+   </div>
+   <p class="note">Private: your content stays on this device. Maximum 30 MB per file. Shortcut: Ctrl/⌘ + Enter.</p>
+  </div>
+
+  <div id="status" role="status" aria-live="polite"></div>
+  <noscript><p>Please enable JavaScript to use the diff checker.</p></noscript>
+
+  <div id="results" class="hidden">
+   <div class="row between">
+    <h2 style="margin:0;font-size:1.4rem">Comparison report</h2>
+    <div class="row noprint">
+     <button type="button" class="btn" id="txtBtn">Export TXT</button>
+     <button type="button" class="btn" id="htmlBtn">Export HTML</button>
+     <button type="button" class="btn" id="copyBtn">Copy</button>
+     <button type="button" class="btn" id="printBtn">Print</button>
+    </div>
+   </div>
+   <div class="stats" id="stats"></div>
+   <div class="grid2 noprint hidden" id="sheetPane" style="margin:0 0 14px">
+    <label>Worksheet in original<select id="sheetA"></select></label>
+    <label>Worksheet in modified<select id="sheetB"></select></label>
+   </div>
+   <div class="row between bar noprint">
+    <div class="row">
+     <div class="seg" role="group" aria-label="View"><button type="button" id="sideBtn">Side by side</button><button type="button" id="uniBtn">Unified</button></div>
+     <button type="button" class="btn" id="prevBtn" aria-label="Previous change">↑ Prev</button>
+     <button type="button" class="btn" id="nextBtn" aria-label="Next change">↓ Next</button>
+     <span id="pos" style="font-size:13px"></span>
+    </div>
+    <div class="row">
+     <select id="pageSel" class="hidden" aria-label="PDF page" style="width:auto"></select>
+     <input type="search" id="search" placeholder="Search in results" aria-label="Search in results">
+     <button type="button" class="btn" id="hideBtn" aria-pressed="false">Hide unchanged</button>
+    </div>
+   </div>
+   <div class="diff" id="out" tabindex="0" aria-label="Differences"></div>
+   <button type="button" class="btn noprint hidden" id="moreBtn" style="margin-top:10px">Show more rows</button>
+   <p class="note" id="summary"></p>
+  </div>
+ </div>
+</div>
+
+<section class="sec" id="formats">
+ <div class="wrap">
+  <span class="kicker">SUPPORTED FORMATS</span>
+  <h2>Compare the files you work with</h2>
+  <div class="cards">
+   <article class="card"><h3>Text and source code</h3><p>TXT, HTML, CSS, JavaScript, TypeScript, C#, Java, Python, SQL, XML, YAML, logs and more.</p></article>
+   <article class="card"><h3>JSON diff checker</h3><p>Compares values by their path, so changing the order of object keys does not count as a change.</p></article>
+   <article class="card"><h3>CSV compare online</h3><p>Aligns rows, so one inserted row does not mark every row below it as changed.</p></article>
+   <article class="card"><h3>Excel compare online</h3><p>Pick a worksheet from each XLSX or XLS file and see changed cells with their addresses.</p></article>
+   <article class="card"><h3>PDF compare tool</h3><p>Compares the text of each page line by line, and lets you filter the report by page.</p></article>
+   <article class="card"><h3>Word document compare</h3><p>Compares paragraph and table text in DOCX files.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec alt" id="how">
+ <div class="wrap">
+  <span class="kicker">HOW IT WORKS</span>
+  <h2>Compare two files in three steps</h2>
+  <div class="cards">
+   <div class="card"><div class="num">01</div><h3>Add both versions</h3><p>Drop two files of the same type, or paste two blocks of text.</p></div>
+   <div class="card"><div class="num">02</div><h3>Compare</h3><p>Choose whether to ignore spacing, letter case or blank lines, then compare.</p></div>
+   <div class="card"><div class="num">03</div><h3>Review and export</h3><p>Jump between changes, search, and save the report as TXT or HTML.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap prose">
+  <span class="kicker">WHY USE IT</span>
+  <h2>A private file comparison tool for everyday work</h2>
+  <p>Developers use a diff checker to review code, configuration and SQL scripts before a release. Operations and accounts teams use it to check revised spreadsheets and data exports. Writers and managers use it to see what changed in a new draft of a document.</p>
+  <p>Because the comparison runs on your own device, you don't have to send a document to a server to check it. PDF and Word results are based on extracted text, so review images, layout and formatting separately.</p>
+ </div>
+</section>
+
+<section class="sec alt" id="faq">
+ <div class="wrap">
+  <span class="kicker">FAQ</span>
+  <h2>Frequently asked questions</h2>
+  <details open><summary>Is this diff checker free?</summary><p>Yes. It is free to use and needs no account.</p></details>
+  <details><summary>Are my files uploaded to a server?</summary><p>No. Your files and text are read and compared inside your browser. Only the code libraries and fonts are downloaded from public CDNs.</p></details>
+  <details><summary>Which file formats can I compare?</summary><p>Text and source code files, JSON, CSV, Excel XLSX and XLS, PDF, and Word DOCX. Old .doc files are not supported.</p></details>
+  <details><summary>Does PDF comparison detect visual changes?</summary><p>No. It compares the extracted text. Changes to images, fonts or layout are not detected, and scanned PDFs without a text layer cannot be compared.</p></details>
+  <details><summary>How do I compare two Excel files?</summary><p>Add both workbooks, click Compare, then choose the worksheet from each file. Changed cells are listed with their cell addresses.</p></details>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <div><strong>RP TECH &amp; MARKETING</strong>© <span id="year">2026</span> RP Tech &amp; Marketing</div>
+  <div><strong>Explore</strong><a href="https://rp-tech.rptechmarketing1507.workers.dev/">Main website</a></div>
+  <div id="contact"><strong>Contact</strong><a href="mailto:rptechmarketing1507@gmail.com">rptechmarketing1507@gmail.com</a><a href="https://www.linkedin.com/company/143457026" target="_blank" rel="noopener">LinkedIn</a></div>
+ </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/diff@5.2.0/dist/diff.min.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const LIB = {
+  xlsx: 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
+  pdf: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+  mammoth: 'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js'
+};
+const TEXT = 'txt text html htm css scss js mjs cjs ts tsx jsx json xml csv tsv sql md py java cs cshtml csproj config cpp cc c h hpp php rb go rs kt swift yml yaml toml ini env log sh bat ps1 vue'.split(' ');
+const MAX = 30 * 1024 * 1024, PAGE = 1500;
+const S = { files:{A:null,B:null}, tab:'files', rows:[], view: matchMedia('(max-width:700px)').matches ? 'uni' : 'side',
+  hide:false, limit:PAGE, cur:-1, kind:'text', sheets:null, names:['',''], run:0 };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ext = f => f.name.includes('.') ? f.name.split('.').pop().toLowerCase() : '';
+const size = n => n < 1024 ? n + ' B' : n < 1048576 ? (n/1024).toFixed(1) + ' KB' : (n/1048576).toFixed(2) + ' MB';
+const kindOf = e => e === 'xlsx' || e === 'xls' ? 'excel' : e === 'pdf' ? 'pdf' : e === 'docx' ? 'word' : e === 'json' ? 'json' : e === 'csv' ? 'csv' : 'text';
+
+function status(msg, type='') { const s = $('status'); s.textContent = msg || ''; s.className = type; }
+function invalidate() { S.run++; S.rows = []; S.sheets = null; $('results').classList.add('hidden'); status(''); $('compareBtn').disabled = false; }
+
+const loaded = {};
+function load(src) {
+  return loaded[src] ||= new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = ok;
+    s.onerror = () => { delete loaded[src]; s.remove(); fail(Error('A required library could not load. Check your internet connection and try again.')); };
+    document.head.appendChild(s);
+  });
+}
+
+/* ---------- files ---------- */
+function drawDrop(side) {
+  const f = S.files[side], d = $('drop' + side);
+  d.classList.toggle('filled', !!f);
+  d.innerHTML = f ? `<span class="up">✓</span><strong>${esc(f.name)}</strong><span>${esc(ext(f).toUpperCase())} · ${size(f.size)}</span><span>Click or drop to replace</span>`
+    : `<span class="up">⇪</span><strong>Drop your ${side === 'A' ? 'original' : 'modified'} file</strong><span>or tap to browse</span>`;
+  document.querySelector(`[data-remove="${side}"]`).classList.toggle('hidden', !f);
+}
+function accept(side, f) {
+  const e = ext(f);
+  if (e === 'doc') return status('Old .doc files are not supported. Save it as .docx first.', 'warn');
+  if (!TEXT.includes(e) && !['xlsx','xls','pdf','docx'].includes(e)) return status(`Unsupported file type${e ? ': .' + e : ''}.`, 'warn');
+  if (f.size > MAX) return status('This file is larger than 30 MB.', 'warn');
+  S.files[side] = f; drawDrop(side); invalidate();
+}
+['A','B'].forEach(side => {
+  const d = $('drop' + side), input = $('file' + side);
+  d.onclick = () => input.click();
+  input.onchange = () => { if (input.files[0]) accept(side, input.files[0]); input.value = ''; };
+  ['dragenter','dragover'].forEach(n => d.addEventListener(n, e => { e.preventDefault(); d.classList.add('drag'); }));
+  ['dragleave','drop'].forEach(n => d.addEventListener(n, e => { e.preventDefault(); d.classList.remove('drag'); }));
+  d.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) accept(side, f); });
+  document.querySelector(`[data-remove="${side}"]`).onclick = () => { S.files[side] = null; drawDrop(side); invalidate(); };
+  drawDrop(side);
+});
+['dragover','drop'].forEach(n => addEventListener(n, e => e.preventDefault()));
+
+/* ---------- diff engine ---------- */
+function opts() { return { space:$('igSpace').checked, cs:$('igCase').checked, blank:$('igBlank').checked }; }
+function norm(s, o) { let t = String(s); if (o.space) t = t.replace(/\s+/g, ''); if (o.cs) t = t.toLowerCase(); return t; }
+
+/* Aligns two lists. Removed+added blocks are paired as "modified". */
+function align(a, b, key) {
+  const parts = Diff.diffArrays(a.map(key), b.map(key));
+  const out = []; let i = 0, j = 0, del = [], add = [];
+  const flush = () => {
+    for (let k = 0; k < Math.max(del.length, add.length); k++) out.push([del[k] ?? null, add[k] ?? null, false]);
+    del = []; add = [];
+  };
+  for (const p of parts) {
+    const n = p.value.length;
+    if (p.removed) for (let k = 0; k < n; k++) del.push(i++);
+    else if (p.added) for (let k = 0; k < n; k++) add.push(j++);
+    else { flush(); for (let k = 0; k < n; k++) out.push([i++, j++, true]); }
+  }
+  flush();
+  return out;
+}
+const row = (x, y, same, a, b, an, bn) => ({
+  type: x === null ? 'added' : y === null ? 'deleted' : same ? 'same' : 'modified',
+  a: x === null ? '' : a, b: y === null ? '' : b, an: x === null ? '' : an, bn: y === null ? '' : bn
+});
+
+function lineRows(ta, tb, o, page) {
+  const prep = t => {
+    t = t.replace(/^\uFEFF/, '');
+    if (!t) return [];
+    let l = t.split(/\r\n|\r|\n/).map((v, i) => ({ v, n:i + 1 }));
+    if (l.length && l[l.length-1].v === '') l.pop();
+    return o.blank ? l.filter(x => x.v.trim()) : l;
+  };
+  const a = prep(ta), b = prep(tb);
+  return align(a, b, x => norm(x.v, o)).map(([x, y, s]) =>
+    ({ ...row(x, y, s, a[x]?.v, b[y]?.v, a[x]?.n, b[y]?.n), page }));
+}
+
+function jsonRows(ta, tb, o) {
+  const parse = (t, label) => { try { return JSON.parse(t.replace(/^\uFEFF/, '')); } catch (e) { throw Error(`The ${label} file is not valid JSON: ${e.message}`); } };
+  const flat = (v, p, m) => {
+    if (v && typeof v === 'object') {
+      const keys = Object.keys(v);
+      if (!keys.length) m.set(p || '(root)', Array.isArray(v) ? '[]' : '{}');
+      else keys.forEach(k => flat(v[k], Array.isArray(v) ? `${p}[${k}]` : /^[A-Za-z_$][\w$]*$/.test(k) ? (p ? `${p}.${k}` : k) : `${p}[${JSON.stringify(k)}]`, m));
+    } else m.set(p || '(root)', JSON.stringify(v));
+    return m;
+  };
+  const A = flat(parse(ta, 'original'), '', new Map()), B = flat(parse(tb, 'modified'), '', new Map());
+  return [...new Set([...A.keys(), ...B.keys()])].map((k, i) => {
+    const x = A.has(k), y = B.has(k);
+    return row(x ? 1 : null, y ? 1 : null, x && y && norm(A.get(k), o) === norm(B.get(k), o),
+      `${k}: ${A.get(k)}`, `${k}: ${B.get(k)}`, i + 1, i + 1);
+  });
+}
+
+function csvParse(t) {
+  t = t.replace(/^\uFEFF/, '');
+  const rows = []; let r = [], v = '', q = false;
+  const end = () => { r.push(v); if (r.some(x => x !== '')) rows.push(r); r = []; v = ''; };
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i+1] === '"') { v += '"'; i++; } else q = false; } else v += c; }
+    else if (c === '"' && v === '') q = true;
+    else if (c === ',') { r.push(v); v = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && t[i+1] === '\n') i++; end(); }
+    else v += c;
+  }
+  end();
+  return rows;
+}
+
+/* Table rows (CSV and Excel): align whole rows, then report changed cells. */
+function tableRows(A, B, o, cells) {
+  const key = r => JSON.stringify(r.v.map(c => norm(c, o)));
+  const prep = t => t.map((v, i) => ({ v, n:i + 1 })).filter(r => !o.blank || r.v.some(c => String(c).trim()));
+  const a = prep(A), b = prep(B), out = [];
+  const show = r => r ? r.v.join(' | ') : '';
+  for (const [x, y, same] of align(a, b, key)) {
+    const p = a[x], q = b[y];
+    if (cells && !same) {
+      const n = Math.max(p?.v.length || 0, q?.v.length || 0);
+      let found = false;
+      for (let c = 0; c < n; c++) {
+        const u = String(p?.v[c] ?? ''), w = String(q?.v[c] ?? '');
+        if (norm(u, o) === norm(w, o)) continue;
+        found = true;
+        const col = XLSX.utils.encode_col(c);
+        out.push(row(u === '' ? null : 1, w === '' ? null : 1, false,
+          `${col}${p?.n}: ${u}`, `${col}${q?.n}: ${w}`, p?.n, q?.n));
+      }
+      if (found) continue;
+    }
+    out.push(row(x, y, same, show(p), show(q), p?.n, q?.n));
+  }
+  return out;
+}
+
+/* ---------- readers ---------- */
+async function readPdf(file) {
+  await load(LIB.pdf);
+  pdfjsLib.GlobalWorkerOptions.workerSrc = LIB.worker;
+  let doc;
+  try { doc = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), isEvalSupported:false }).promise; }
+  catch (e) { throw Error(e.name === 'PasswordException' ? `${file.name} is password protected.` : `Could not read ${file.name}. It may be damaged.`); }
+  const pages = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    const { items } = await (await doc.getPage(i)).getTextContent();
+    let text = '', lastY = null;
+    for (const it of items) {
+      const y = it.transform[5];
+      if (lastY !== null && Math.abs(y - lastY) > 2 && !text.endsWith('\n')) text += '\n';
+      text += it.str;
+      if (it.hasEOL) text += '\n';
+      lastY = y;
+    }
+    pages.push(text.trim());
+  }
+  await doc.destroy();
+  return pages;
+}
+async function readDocx(file) {
+  await load(LIB.mammoth);
+  try { return (await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value.replace(/\n\n/g, '\n'); }
+  catch { throw Error(`Could not read ${file.name}. Check that it is a real .docx file.`); }
+}
+async function readBook(file) {
+  await load(LIB.xlsx);
+  let wb;
+  try { wb = XLSX.read(await file.arrayBuffer(), { type:'array' }); }
+  catch { throw Error(`Could not read ${file.name}. It may be damaged or password protected.`); }
+  return wb.SheetNames.map(name => {
+    const ws = wb.Sheets[name];
+    /* start at A1 so reported cell addresses are correct */
+    const range = ws['!ref'] ? XLSX.utils.decode_range(ws['!ref']) : null;
+    if (range) range.s = { r:0, c:0 };
+    return { name, rows: range ? XLSX.utils.sheet_to_json(ws, { header:1, raw:false, defval:'', range, blankrows:true }) : [] };
+  });
+}
+
+/* ---------- compare ---------- */
+async function compare() {
+  const o = opts();
+  let A, B, kind = 'text', names;
+  if (S.tab === 'text') {
+    A = $('textA').value; B = $('textB').value;
+    if (!A && !B) return status('Paste text into at least one box first.', 'warn');
+    names = ['Original text', 'Modified text'];
+  } else {
+    ({ A, B } = S.files);
+    if (!A || !B) return status('Please choose both files first.', 'warn');
+    const ka = kindOf(ext(A)), kb = kindOf(ext(B));
+    if (ka !== kb) return status('These two files are different types. Please choose two files of the same type.', 'warn');
+    kind = ka; names = [A.name, B.name];
+  }
+  const run = ++S.run;
+  $('compareBtn').disabled = true; $('results').classList.add('hidden'); status('Comparing…');
+  try {
+    let rows = [], sheets = null, pages = 0;
+    if (S.tab === 'text') rows = lineRows(A, B, o);
+    else if (kind === 'excel') {
+      sheets = await Promise.all([readBook(A), readBook(B)]);
+    } else if (kind === 'pdf') {
+      const [p, q] = [await readPdf(A), await readPdf(B)];
+      if (!p.join('').trim() && !q.join('').trim()) throw Error('No selectable text found. Scanned or image-only PDFs cannot be compared.');
+      pages = Math.max(p.length, q.length);
+      for (let i = 0; i < pages; i++) rows = rows.concat(lineRows(p[i] || '', q[i] || '', o, i + 1));
+    } else if (kind === 'word') {
+      const [x, y] = await Promise.all([readDocx(A), readDocx(B)]);
+      rows = lineRows(x, y, o);
+    } else {
+      const [x, y] = await Promise.all([A.text(), B.text()]);
+      rows = kind === 'json' ? jsonRows(x, y, o) : kind === 'csv' ? tableRows(csvParse(x), csvParse(y), o, false) : lineRows(x, y, o);
+    }
+    if (run !== S.run) return;
+    S.kind = kind; S.sheets = sheets; S.names = names;
+    $('sheetPane').classList.toggle('hidden', !sheets);
+    $('pageSel').classList.toggle('hidden', pages < 2);
+    $('pageSel').innerHTML = '<option value="">All pages</option>' + Array.from({length:pages}, (_, i) => `<option value="${i+1}">Page ${i+1}</option>`).join('');
+    if (sheets) {
+      ['A','B'].forEach((s, i) => $('sheet' + s).innerHTML = sheets[i].map((x, n) => `<option value="${n}">${esc(x.name)}</option>`).join(''));
+      const match = sheets[1].findIndex(x => x.name === sheets[0][0]?.name);
+      $('sheetB').value = Math.max(match, 0);
+      rows = sheetRows(o);
+    }
+    $('search').value = '';
+    $('results').classList.remove('hidden');
+    show(rows);
+    status(changes().length ? 'Comparison complete.' : 'No differences found. The compared content matches.', 'ok');
+    $('results').scrollIntoView({ block:'start' });
+  } catch (e) {
+    console.error(e);
+    if (run === S.run) status(e.message || 'Unable to compare these files.', 'err');
+  } finally {
+    if (run === S.run) $('compareBtn').disabled = false;
+  }
+}
+function sheetRows(o) {
+  return tableRows(S.sheets[0][+$('sheetA').value]?.rows || [], S.sheets[1][+$('sheetB').value]?.rows || [], o, true);
+}
+
+/* ---------- render ---------- */
+const scoped = () => { const p = +$('pageSel').value; return p ? S.rows.filter(r => r.page === p) : S.rows; };
+function visible() {
+  const q = $('search').value.toLowerCase();
+  return scoped().filter(r => (!S.hide || r.type !== 'same') && (!q || `${r.a}\n${r.b}`.toLowerCase().includes(q)));
+}
+const changes = () => visible().filter(r => r.type !== 'same');
+
+function show(rows) { S.rows = rows; S.limit = PAGE; S.cur = -1; stats(); render(); }
+function stats() {
+  const c = { added:0, deleted:0, modified:0, same:0 }, list = scoped();
+  list.forEach(r => c[r.type]++);
+  const diff = c.added + c.deleted + c.modified;
+  let sim = list.length ? Math.round(c.same / list.length * 100) : 100;
+  if (diff && sim === 100) sim = 99;
+  $('stats').innerHTML = [['Added',c.added],['Removed',c.deleted],['Modified',c.modified],['Unchanged',c.same],['Similarity',sim + '%']]
+    .map(([k,v]) => `<div class="stat">${k}<b>${v}</b></div>`).join('');
+  $('summary').textContent = `${diff} change(s) in ${list.length} compared item(s). Similarity is the share of unchanged items. This is a rule-based summary.`;
+}
+function words(r) {
+  if (r.type !== 'modified' || r.a.length + r.b.length > 4000) return [esc(r.a), esc(r.b)];
+  const o = opts(), parts = Diff.diffWordsWithSpace(r.a, r.b, { ignoreCase:o.cs });
+  let a = '', b = '';
+  for (const p of parts) {
+    const v = esc(p.value);
+    if (p.removed) a += `<mark class="x">${v}</mark>`;
+    else if (p.added) b += `<mark class="y">${v}</mark>`;
+    else { a += v; b += v; }
+  }
+  return [a, b];
+}
+function render() {
+  const list = visible(), part = list.slice(0, S.limit);
+  $('sideBtn').setAttribute('aria-pressed', S.view === 'side');
+  $('uniBtn').setAttribute('aria-pressed', S.view === 'uni');
+  let n = -1;
+  const html = part.map(r => {
+    const [a, b] = words(r), id = r.type === 'same' ? '' : ` data-c="${++n}"`;
+    if (S.view === 'side') {
+      const ca = r.type === 'deleted' ? 'd' : r.type === 'modified' ? 'm' : '';
+      const cb = r.type === 'added' ? 'a' : r.type === 'modified' ? 'm' : '';
+      return `<div class="dr"${id}><div class="n">${r.an}</div><div class="${ca}">${a}</div><div class="n">${r.bn}</div><div class="${cb}">${b}</div></div>`;
+    }
+    const line = (x, y, sign, cls, text) => `<div class="n">${x}</div><div class="n">${y}</div><div class="${cls}">${sign}</div><div class="${cls}">${text}</div>`;
+    const cells = r.type === 'added' ? line('', r.bn, '+', 'a', b)
+      : r.type === 'deleted' ? line(r.an, '', '−', 'd', a)
+      : r.type === 'modified' ? line(r.an, '', '−', 'd', a) + line('', r.bn, '+', 'a', b)
+      : line(r.an, r.bn, '', '', a);
+    return `<div class="ur"${id}>${cells}</div>`;
+  }).join('');
+  const head = S.view === 'side' ? `<div class="dr head"><div class="n">#</div><div>${esc(S.names[0])}</div><div class="n">#</div><div>${esc(S.names[1])}</div></div>` : '';
+  $('out').innerHTML = head + (html || '<div class="empty">Nothing to show with the current filters.</div>');
+  $('moreBtn').classList.toggle('hidden', list.length <= S.limit);
+  $('moreBtn').textContent = `Show more rows (${list.length - part.length} left)`;
+  position();
+}
+function position() {
+  const n = changes().length;
+  $('pos').textContent = n ? `${S.cur + 1} / ${n} changes` : 'No changes';
+}
+function move(dir) {
+  const list = visible(), total = changes().length;
+  if (!total || $('results').classList.contains('hidden')) return;
+  S.cur = S.cur < 0 ? (dir > 0 ? 0 : total - 1) : (S.cur + dir + total) % total;
+  let seen = -1;
+  const index = list.findIndex(r => r.type !== 'same' && ++seen === S.cur);
+  if (index >= S.limit) { S.limit = index + PAGE; render(); }
+  $('out').querySelector('.current')?.classList.remove('current');
+  const el = $('out').querySelector(`[data-c="${S.cur}"]`);
+  if (el) {
+    el.classList.add('current');
+    const box = $('out');
+    box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 2;
+    const r = box.getBoundingClientRect();
+    if (r.bottom > innerHeight || r.top < 70) box.scrollIntoView({ block:'nearest' });
+  }
+  position();
+}
+
+/* ---------- export ---------- */
+function reportRows() { return scoped().filter(r => r.type !== 'same'); }
+function reportText() {
+  const sheet = S.sheets ? `Worksheets: ${$('sheetA').selectedOptions[0]?.text} vs ${$('sheetB').selectedOptions[0]?.text}\n` : '';
+  const page = +$('pageSel').value ? `Page: ${$('pageSel').value}\n` : '';
+  return `RP Tech & Marketing: File Comparison Report\nOriginal: ${S.names[0]}\nModified: ${S.names[1]}\n${sheet}${page}Generated: ${new Date().toLocaleString()}\n\n` +
+    (reportRows().map(r => `[${r.type.toUpperCase()}]` + (r.type !== 'added' ? `\n- (${r.an}) ${r.a}` : '') + (r.type !== 'deleted' ? `\n+ (${r.bn}) ${r.b}` : '')).join('\n\n') || 'No differences.');
+}
+function download(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type })), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('txtBtn').onclick = () => download('rp-diff-report.txt', reportText(), 'text/plain;charset=utf-8');
+$('htmlBtn').onclick = () => {
+  const body = reportRows().map(r => `<tr class="${r.type}"><td>${r.type}</td><td>${r.an}</td><td>${esc(r.a)}</td><td>${r.bn}</td><td>${esc(r.b)}</td></tr>`).join('');
+  download('rp-diff-report.html', `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diff report</title><style>body{font-family:system-ui;margin:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px;text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}.added{background:#dcfce7}.deleted{background:#fee2e2}.modified{background:#fef3c7}</style><h1>RP Tech &amp; Marketing: Comparison Report</h1><p>${esc(S.names[0])} vs ${esc(S.names[1])}</p><table><tr><th>Status</th><th>#</th><th>Original</th><th>#</th><th>Modified</th></tr>${body || '<tr><td colspan="5">No differences.</td></tr>'}</table>`, 'text/html;charset=utf-8');
+};
+function flash(btn, text) {
+  btn.dataset.label = btn.dataset.label || btn.textContent;
+  btn.textContent = text;
+  clearTimeout(btn.timer);
+  btn.timer = setTimeout(() => { btn.textContent = btn.dataset.label; }, 3000);
+}
+function copyFallback(text) {
+  const t = document.createElement('textarea');
+  t.value = text; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(t); t.focus({ preventScroll: true }); t.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  t.remove();
+  return ok;
+}
+$('copyBtn').onclick = async () => {
+  const text = reportText();
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch { ok = copyFallback(text); }
+  flash($('copyBtn'), ok ? 'Copied ✓' : 'Copy blocked here');
+};
+$('printBtn').onclick = () => {
+  let opened = false;
+  const mark = () => { opened = true; };
+  addEventListener('beforeprint', mark, { once: true });
+  try { print(); } catch {}
+  setTimeout(() => {
+    removeEventListener('beforeprint', mark);
+    if (!opened) flash($('printBtn'), 'Print blocked here');
+  }, 500);
+};
+/* print every row, not only the rows loaded on screen */
+addEventListener('beforeprint', () => { if (S.rows.length) { S.limit = Infinity; render(); } });
+
+/* ---------- controls ---------- */
+function setTab(t) {
+  S.tab = t;
+  $('tabFiles').setAttribute('aria-pressed', t === 'files');
+  $('tabText').setAttribute('aria-pressed', t === 'text');
+  $('filePane').classList.toggle('hidden', t !== 'files');
+  $('textPane').classList.toggle('hidden', t !== 'text');
+  invalidate();
+}
+$('tabFiles').onclick = () => setTab('files');
+$('tabText').onclick = () => setTab('text');
+$('textA').oninput = $('textB').oninput = invalidate;
+['igSpace','igCase','igBlank'].forEach(id => $(id).onchange = () => { if (!$('results').classList.contains('hidden')) compare(); });
+$('compareBtn').onclick = compare;
+$('sampleBtn').onclick = () => {
+  setTab('text');
+  $('textA').value = 'Plan: Basic\nPrice: 499\nValidity: 28 days\nData: 1.5 GB per day\nCalls: Unlimited\nSupport: Email';
+  $('textB').value = 'Plan: Basic\nPrice: 549\nValidity: 28 days\nData: 2 GB per day\nCalls: Unlimited\nSMS: 100 per day\nSupport: Email';
+  compare();
+};
+$('swapBtn').onclick = () => {
+  [S.files.A, S.files.B] = [S.files.B, S.files.A];
+  [$('textA').value, $('textB').value] = [$('textB').value, $('textA').value];
+  drawDrop('A'); drawDrop('B'); invalidate();
+};
+$('clearBtn').onclick = () => { S.files = {A:null,B:null}; $('textA').value = $('textB').value = ''; drawDrop('A'); drawDrop('B'); invalidate(); };
+$('sheetA').onchange = $('sheetB').onchange = () => show(sheetRows(opts()));
+$('pageSel').onchange = () => { S.limit = PAGE; S.cur = -1; stats(); render(); };
+$('search').oninput = () => { S.limit = PAGE; S.cur = -1; render(); };
+$('hideBtn').onclick = () => {
+  S.hide = !S.hide; S.cur = -1;
+  $('hideBtn').setAttribute('aria-pressed', S.hide);
+  $('hideBtn').textContent = S.hide ? 'Show unchanged' : 'Hide unchanged';
+  render();
+};
+$('sideBtn').onclick = () => { S.view = 'side'; S.cur = -1; render(); };
+$('uniBtn').onclick = () => { S.view = 'uni'; S.cur = -1; render(); };
+$('prevBtn').onclick = () => move(-1);
+$('nextBtn').onclick = () => move(1);
+$('moreBtn').onclick = () => { S.limit += PAGE; render(); };
+addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); compare(); }
+  if (e.altKey && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); move(e.key === 'ArrowDown' ? 1 : -1); }
+});
+const setTheme = t => document.documentElement.dataset.theme = t;
+try { const t = localStorage.getItem('rp-theme'); if (t) setTheme(t); } catch {}
+$('themeBtn').onclick = () => {
+  const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  setTheme(t);
+  try { localStorage.setItem('rp-theme', t); } catch {}
+};
+const menu = open => { $('links').classList.toggle('open', open); $('menuBtn').setAttribute('aria-expanded', open); };
+$('menuBtn').onclick = () => menu(!$('links').classList.contains('open'));
+$('links').onclick = e => { if (e.target.closest('a')) menu(false); };
+$('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
